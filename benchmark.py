@@ -2,6 +2,7 @@
 Benchmark script for Artemis Discovery.
 Writes artemis_results.json to the project root after each run.
 Artemis picks this file up automatically to track custom metrics.
+Modified to test the agent.
 """
 
 import json
