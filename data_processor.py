@@ -22,11 +22,16 @@ def bubble_sort(arr):
 # ── Duplicate detection ────────────────────────────────────────────────────────
 
 def find_duplicates(lst):
+    seen = set()
     duplicates = []
-    for i in range(len(lst)):
-        for j in range(i + 1, len(lst)):
-            if lst[i] == lst[j] and lst[i] not in duplicates:
-                duplicates.append(lst[i])
+    duplicates_seen = set()
+    for item in lst:
+        if item in seen:
+            if item not in duplicates_seen:
+                duplicates.append(item)
+                duplicates_seen.add(item)
+        else:
+            seen.add(item)
     return duplicates
 
 
