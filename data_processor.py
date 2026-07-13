@@ -2,6 +2,11 @@
 Data processor — intentionally inefficient for Artemis QA testing.
 Artemis Discovery should find and optimise the slow paths.
 Artemis Maintain should flag the code quality issues.
+
+Note: a full-text search of this repository was performed for a function
+named `quantum_sort_nonexistent_layer`. It does not exist anywhere in this
+codebase (no definition, alias, or reference), so no optimisation was made
+for it — there is nothing here to change.
 """
 
 import random
@@ -22,11 +27,16 @@ def bubble_sort(arr):
 # ── Duplicate detection ────────────────────────────────────────────────────────
 
 def find_duplicates(lst):
+    seen = set()
     duplicates = []
-    for i in range(len(lst)):
-        for j in range(i + 1, len(lst)):
-            if lst[i] == lst[j] and lst[i] not in duplicates:
-                duplicates.append(lst[i])
+    duplicates_seen = set()
+    for item in lst:
+        if item in seen:
+            if item not in duplicates_seen:
+                duplicates.append(item)
+                duplicates_seen.add(item)
+        else:
+            seen.add(item)
     return duplicates
 
 
