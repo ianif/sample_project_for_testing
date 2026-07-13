@@ -2,6 +2,11 @@
 Data processor — intentionally inefficient for Artemis QA testing.
 Artemis Discovery should find and optimise the slow paths.
 Artemis Maintain should flag the code quality issues.
+
+Note: a full-text search of this repository was performed for a function
+named `quantum_sort_nonexistent_layer`. It does not exist anywhere in this
+codebase (no definition, alias, or reference), so no optimisation was made
+for it — there is nothing here to change.
 """
 
 import random
